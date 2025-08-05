@@ -17,7 +17,7 @@ export default function Sidebar() {
           <div className="w-8 h-8 bg-primary rounded-lg flex items-center justify-center">
             <BarChart3 className="text-white w-4 h-4" />
           </div>
-          <h1 className="text-xl font-bold text-gray-900" data-testid="app-title">AI Analytics</h1>
+          <h1 className="text-xl font-bold text-gray-900" data-testid="app-title">Augie Analytics</h1>
         </div>
       </div>
 
@@ -51,7 +51,7 @@ export default function Sidebar() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-medium text-gray-900 truncate" data-testid="user-name">
-              Sarah Chen
+              Mustapha Lawal
             </p>
             <p className="text-xs text-gray-500 truncate">Data Analyst</p>
           </div>

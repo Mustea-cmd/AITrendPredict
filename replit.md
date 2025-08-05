@@ -1,6 +1,6 @@
 # Overview
 
-This is an AI Analytics Dashboard application built with a modern full-stack architecture. The application provides data visualization, machine learning insights, and transaction analytics capabilities. It features a React frontend with shadcn/ui components, an Express.js backend, and PostgreSQL database integration using Drizzle ORM. The system is designed to handle data uploads, process them through ML models, and present actionable insights through interactive charts and KPI metrics.
+This is Augie Analytics - an AI Analytics Dashboard application built with a modern full-stack architecture. The application provides data visualization, machine learning insights, and transaction analytics capabilities. It features a React frontend with shadcn/ui components, an Express.js backend, and PostgreSQL database integration using Drizzle ORM. The system is designed to handle data uploads, process them through ML models, and present actionable insights through interactive charts and KPI metrics.
 
 # User Preferences
 

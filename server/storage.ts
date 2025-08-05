@@ -67,9 +67,9 @@ export class MemStorage implements IStorage {
     // Initialize with sample user
     const defaultUser: User = {
       id: randomUUID(),
-      username: "sarah.chen",
+      username: "mustapha.lawal",
       password: "password",
-      name: "Sarah Chen",
+      name: "Mustapha Lawal",
       role: "Data Analyst"
     };
     this.users.set(defaultUser.id, defaultUser);
