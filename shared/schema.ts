@@ -47,7 +47,7 @@ export const mlModels = pgTable("ml_models", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
   name: text("name").notNull(),
   type: text("type").notNull(), // linear_regression, random_forest, lstm
-  accuracy: decimal("accuracy", { precision: 5, scale: 2 }).notNull(),
+  accuracy: text("accuracy").notNull(),
   status: text("status").notNull().default("active"), // active, training, inactive
   lastTrainedAt: timestamp("last_trained_at").defaultNow(),
 });

@@ -126,7 +126,7 @@ export class MemStorage implements IStorage {
         id: randomUUID(),
         name: "Revenue Prediction",
         type: "Linear Regression",
-        accuracy: 94.2,
+        accuracy: "94.2",
         status: "active",
         lastTrainedAt: new Date()
       },
@@ -134,7 +134,7 @@ export class MemStorage implements IStorage {
         id: randomUUID(),
         name: "Churn Analysis",
         type: "Random Forest",
-        accuracy: 87.8,
+        accuracy: "87.8",
         status: "active",
         lastTrainedAt: new Date()
       },
@@ -142,7 +142,7 @@ export class MemStorage implements IStorage {
         id: randomUUID(),
         name: "Demand Forecast",
         type: "LSTM Neural Network",
-        accuracy: 76.5,
+        accuracy: "76.5",
         status: "active",
         lastTrainedAt: new Date()
       }
@@ -286,7 +286,7 @@ export class MemStorage implements IStorage {
     );
   }
 
-  async createInsight(insight: InsightInsight): Promise<Insight> {
+  async createInsight(insight: InsertInsight): Promise<Insight> {
     const id = randomUUID();
     const newInsight: Insight = { 
       ...insight, 

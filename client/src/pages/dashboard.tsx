@@ -5,6 +5,8 @@ import KpiCards from "@/components/dashboard/kpi-cards";
 import ChartsSection from "@/components/dashboard/charts-section";
 import InsightsSection from "@/components/dashboard/insights-section";
 import DataTable from "@/components/dashboard/data-table";
+import NaturalLanguageQuery from "@/components/ai/natural-language-query";
+import SaaSMetrics from "@/components/saas/saas-metrics";
 
 export default function Dashboard() {
   const { data: kpiMetrics, isLoading: kpiLoading } = useQuery({
@@ -36,7 +38,16 @@ export default function Dashboard() {
             isLoading={kpiLoading}
           />
           
-          <ChartsSection />
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 mb-8">
+            <div className="lg:col-span-2">
+              <ChartsSection />
+            </div>
+            <div>
+              <NaturalLanguageQuery />
+            </div>
+          </div>
+          
+          <SaaSMetrics />
           
           <InsightsSection 
             mlModels={mlModels || []}
