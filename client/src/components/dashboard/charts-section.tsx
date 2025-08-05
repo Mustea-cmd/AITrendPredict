@@ -14,22 +14,22 @@ export default function ChartsSection() {
   });
 
   const formatRevenueData = () => {
-    if (!revenueData) return [];
+    if (!revenueData || !revenueData.labels || !revenueData.datasets) return [];
     
     return revenueData.labels.map((label: string, index: number) => ({
       month: label,
-      actual: revenueData.datasets[0].data[index],
-      predicted: revenueData.datasets[1].data[index],
+      actual: revenueData.datasets[0]?.data[index] || 0,
+      predicted: revenueData.datasets[1]?.data[index] || 0,
     }));
   };
 
   const formatSegmentationData = () => {
-    if (!segmentationData) return [];
+    if (!segmentationData || !segmentationData.labels || !segmentationData.datasets) return [];
     
     return segmentationData.labels.map((label: string, index: number) => ({
       name: label,
-      value: segmentationData.datasets[0].data[index],
-      color: segmentationData.datasets[0].backgroundColor[index],
+      value: segmentationData.datasets[0]?.data[index] || 0,
+      color: segmentationData.datasets[0]?.backgroundColor[index] || '#8884d8',
     }));
   };
 
@@ -124,7 +124,7 @@ export default function ChartsSection() {
                     fill="#8884d8"
                     dataKey="value"
                   >
-                    {formatSegmentationData().map((entry, index) => (
+                    {formatSegmentationData().map((entry: any, index: number) => (
                       <Cell key={`cell-${index}`} fill={entry.color} />
                     ))}
                   </Pie>

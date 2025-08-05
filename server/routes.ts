@@ -1,9 +1,13 @@
-import type { Express } from "express";
+import type { Express, Request } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import multer from "multer";
 import { z } from "zod";
 import { insertDatasetSchema, insertTransactionSchema } from "@shared/schema";
+
+interface MulterRequest extends Request {
+  file?: Express.Multer.File;
+}
 
 const upload = multer({ 
   storage: multer.memoryStorage(),
@@ -69,7 +73,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Data upload
-  app.post("/api/upload", upload.single("file"), async (req, res) => {
+  app.post("/api/upload", upload.single("file"), async (req: MulterRequest, res) => {
     try {
       if (!req.file) {
         return res.status(400).json({ error: "No file uploaded" });
@@ -107,13 +111,13 @@ export async function registerRoutes(app: Express): Promise<Server> {
             } else {
               // Simple CSV parsing
               const lines = content.split('\n');
-              const headers = lines[0].split(',').map(h => h.trim());
+              const headers = lines[0].split(',').map((h: string) => h.trim());
               
               for (let i = 1; i < lines.length; i++) {
                 if (lines[i].trim()) {
-                  const values = lines[i].split(',').map(v => v.trim());
+                  const values = lines[i].split(',').map((v: string) => v.trim());
                   const row: any = {};
-                  headers.forEach((header, index) => {
+                  headers.forEach((header: string, index: number) => {
                     row[header] = values[index] || '';
                   });
                   data.push(row);
@@ -127,7 +131,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
                 await storage.createTransaction({
                   transactionId: row.transactionId || `TXN-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`,
                   customer: row.customer,
-                  amount: parseFloat(row.amount) || 0,
+                  amount: (parseFloat(row.amount) || 0).toString(),
                   status: row.status || "completed",
                   prediction: row.prediction || "processed"
                 });

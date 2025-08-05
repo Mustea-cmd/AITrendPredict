@@ -103,7 +103,7 @@ export default function InsightsSection({ mlModels, insights, datasets, isLoadin
                 <p className="text-xs text-gray-500">{model.type}</p>
               </div>
               <div className="text-right">
-                <p className={`text-sm font-bold ${getAccuracyColor(model.accuracy)}`}>
+                <p className={`text-sm font-bold ${getAccuracyColor(parseFloat(model.accuracy))}`}>
                   {model.accuracy}%
                 </p>
                 <p className="text-xs text-gray-500">Accuracy</p>

@@ -30,10 +30,11 @@ export default function DataTable() {
     }
   };
 
-  const filteredTransactions = data?.transactions?.filter((transaction: Transaction) =>
+  const transactions = Array.isArray(data?.transactions) ? data.transactions : [];
+  const filteredTransactions = transactions.filter((transaction: Transaction) =>
     transaction.customer.toLowerCase().includes(searchTerm.toLowerCase()) ||
     transaction.transactionId.toLowerCase().includes(searchTerm.toLowerCase())
-  ) || [];
+  );
 
   const totalPages = Math.ceil((data?.total || 0) / limit);
 
@@ -127,7 +128,7 @@ export default function DataTable() {
                   {transaction.prediction || "N/A"}
                 </td>
                 <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
-                  {new Date(transaction.date).toLocaleDateString()}
+                  {transaction.date ? new Date(transaction.date).toLocaleDateString() : 'N/A'}
                 </td>
               </tr>
             ))}
